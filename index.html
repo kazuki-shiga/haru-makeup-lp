@@ -141,18 +141,10 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
 </section>
 
 <!-- ===== 3. 診断 ===== -->
-<section id="diagnosis">
-  <p class="label">DIAGNOSIS</p>
-  <h2>メイク迷子診断</h2>
-  <p class="lead">8つの質問に答えるだけ。今のメイクが「しっくりこない理由」と、最初に見直すべき場所が分かります。</p>
-
-  <div class="diag-card" style="margin-top:28px">
-    <!-- スタート画面 -->
-    <div id="diagStart" class="diag-start">
-      <p class="big">8問</p>
-      <p style="color:var(--sub);font-size:14px">直感で選んでください。正解・不正解はありません。</p>
-      <button class="btn" id="startBtn" type="button">診断をはじめる</button>
-    </div>
+<section id="diagnosis" style="padding:0">
+  <img id="diagIntroImg" src="design-diagnosis.jpg" alt="メイク迷子診断。8つの質問に答えるだけ。今のメイクが「しっくりこない理由」と、最初に見直すべき場所が分かります。8問、直感で選んでください。正解・不正解はありません。診断をはじめる" style="cursor:pointer">
+  <div style="padding:10px 24px 58px">
+  <div class="diag-card hidden" id="diagCard">
     <!-- 質問画面 -->
     <div id="diagMain" class="hidden">
       <div class="diag-progress"><i id="progBar"></i></div>
@@ -174,6 +166,7 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
       <a class="btn line-cta" href="#">LINEで詳しい結果を受け取る<small>プレゼント「メイク見直しシート」つき</small></a>
       <p class="note">登録は無料です。しつこい配信はしません。</p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -339,13 +332,14 @@ var TYPES = {
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
 var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"" };
-var startBtn=document.getElementById('startBtn'), diagStart=document.getElementById('diagStart'),
+var diagIntroImg=document.getElementById('diagIntroImg'), diagCard=document.getElementById('diagCard'),
     diagMain=document.getElementById('diagMain'), diagResult=document.getElementById('diagResult'),
     qNum=document.getElementById('qNum'), qText=document.getElementById('qText'),
     optBox=document.getElementById('optBox'), progBar=document.getElementById('progBar');
-startBtn.addEventListener('click', function(){
+diagIntroImg.addEventListener('click', function(){
   track('diagnosis_start');
-  diagStart.classList.add('hidden'); diagMain.classList.remove('hidden'); showQ();
+  diagIntroImg.classList.add('hidden'); diagCard.classList.remove('hidden'); diagMain.classList.remove('hidden'); showQ();
+  document.getElementById('diagnosis').scrollIntoView({behavior:'smooth'});
 });
 function showQ(){
   var cur = QUESTIONS[state.i];
