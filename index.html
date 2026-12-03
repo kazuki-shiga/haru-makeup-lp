@@ -24,89 +24,102 @@ var LINE_URL = "#line-coming"; /* ← 公開前に公式LINE（エルメ）の�
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#3d3230; --sub:#7a6a64; --rose:#b0715f; --rose-deep:#96543f;
-  --gold:#c2a164; --bg:#fffdfb; --beige:#f7f0e8; --beige2:#efe3d5; --line:#e4d7c8;
+  --ink:#4a3a36; --sub:#8a7470; --pink:#c06a7d; --pink-deep:#b2536a;
+  --pink-grad:linear-gradient(135deg,#e79fb0,#d4788f);
+  --bg1:#fdeef0; --bg2:#fdf7f2; --card:#ffffff; --line:#f0d9dc;
+  --shadow:0 14px 32px rgba(192,106,125,.16);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:#e9e2d9;line-height:1.8;font-size:16px}
-.page{max-width:480px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(60,40,30,.15)}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:linear-gradient(180deg,#f6dfe3,#efe0da);line-height:1.8;font-size:16px}
+.page{max-width:480px;margin:0 auto;background:linear-gradient(180deg,var(--bg1),var(--bg2) 30%,var(--bg2));box-shadow:0 0 44px rgba(150,90,100,.22)}
 img{display:block;width:100%;height:auto}
-section{padding:56px 24px}
-h1,h2{font-family:"Shippori Mincho",serif;font-weight:600;line-height:1.45;letter-spacing:.02em}
-.label{font-size:11px;letter-spacing:.35em;color:var(--rose);text-align:center;margin-bottom:14px;font-weight:700}
+section{padding:58px 24px}
+h1,h2{font-family:"Shippori Mincho",serif;font-weight:600;line-height:1.5;letter-spacing:.02em}
+.label{font-size:11px;letter-spacing:.35em;color:var(--pink);text-align:center;margin-bottom:14px;font-weight:700}
 h2{font-size:26px;text-align:center;margin-bottom:20px}
 .lead{text-align:center;color:var(--sub);font-size:15px}
-.btn{display:block;text-align:center;background:linear-gradient(135deg,#c07f68,#a35a41);color:#fff;font-weight:700;font-size:17px;padding:18px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(163,90,65,.35);margin:26px auto 0;max-width:340px;border:none;cursor:pointer;width:100%}
+.btn{display:block;text-align:center;background:var(--pink-grad);color:#fff;font-weight:700;font-size:17px;padding:18px 20px;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(212,120,143,.42);margin:26px auto 0;max-width:350px;border:none;cursor:pointer;width:100%}
 .btn:active{transform:scale(.98)}
-.btn small{display:block;font-size:12px;font-weight:500;opacity:.9;margin-top:2px}
+.btn small{display:block;font-size:12px;font-weight:500;opacity:.92;margin-top:2px}
 .note{text-align:center;font-size:12px;color:var(--sub);margin-top:12px}
 /* FV */
-.fv{padding:0 0 48px}
-.fv-photo{position:relative}
-.fv-photo img{aspect-ratio:4/4.6;object-fit:cover;object-position:top}
-.fv-badge{position:absolute;top:16px;left:16px;background:rgba(255,253,251,.92);border:1px solid var(--gold);color:var(--rose-deep);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;letter-spacing:.08em}
-.fv-copy{padding:34px 24px 0;text-align:center}
+.fv{padding:30px 24px 52px}
+.fv-photo{position:relative;background:var(--card);border-radius:26px;padding:10px;box-shadow:var(--shadow)}
+.fv-photo img{border-radius:19px;aspect-ratio:4/4.4;object-fit:cover;object-position:top}
+.fv-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:none;color:var(--pink);font-size:12px;font-weight:700;padding:7px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(192,106,125,.22);letter-spacing:.05em}
+.fv-copy{padding:30px 2px 0;text-align:center}
 .fv-copy .label{margin-bottom:10px}
-.fv-copy h1{font-size:31px;margin-bottom:16px}
-.fv-copy h1 .u{background:linear-gradient(transparent 62%, #f3d9c8 62%)}
+.fv-copy h1{font-size:30px;margin-bottom:16px}
+.fv-copy h1 .u{color:var(--pink)}
 .fv-copy p{color:var(--sub);font-size:15px}
+.fv-points{display:flex;gap:8px;margin-top:20px}
+.fv-points .pt{flex:1;background:rgba(255,255,255,.8);border-radius:14px;padding:10px 4px;text-align:center;font-size:11px;color:var(--sub);box-shadow:0 4px 12px rgba(192,106,125,.08)}
+.fv-points .pt b{display:block;font-size:13px;color:var(--pink);margin-bottom:2px}
 /* worries */
-.worries{background:var(--beige)}
-.worry{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
-.worry .num{font-family:"Shippori Mincho",serif;color:var(--gold);font-size:22px;line-height:1.2}
+.worries{background:rgba(255,255,255,.45)}
+.worry{background:#fff;border:none;border-radius:18px;padding:18px 20px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 20px rgba(192,106,125,.10)}
+.worry .num{font-family:"Shippori Mincho",serif;color:var(--pink);font-size:22px;line-height:1.2;font-weight:700}
 .worry p{font-size:15px}
 .worries .closing{text-align:center;font-family:"Shippori Mincho",serif;font-size:18px;margin-top:24px}
 /* diagnosis */
-.diag-card{border:1.5px solid var(--beige2);border-radius:18px;padding:28px 20px;background:#fff;box-shadow:0 10px 30px rgba(120,90,70,.08)}
-.diag-progress{height:6px;background:var(--beige2);border-radius:99px;overflow:hidden;margin-bottom:22px}
-.diag-progress i{display:block;height:100%;background:var(--rose);width:0;transition:width .4s}
-.diag-q{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:600;margin-bottom:18px;line-height:1.5}
-.diag-q .qn{color:var(--rose);font-size:13px;letter-spacing:.2em;display:block;margin-bottom:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:var(--ink)}
-.opt:active,.opt:hover{border-color:var(--rose);background:#fdf3ec}
+.diag-card{border:none;border-radius:26px;padding:30px 22px;background:#fff;box-shadow:var(--shadow)}
+.diag-progress{height:7px;background:#f6e3e6;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.diag-progress i{display:block;height:100%;background:var(--pink-grad);width:0;transition:width .4s}
+.diag-q{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:600;margin-bottom:18px;line-height:1.55}
+.diag-q .qn{color:var(--pink);font-size:13px;letter-spacing:.2em;display:block;margin-bottom:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fdf6f4;border:1.5px solid #f0d9dc;border-radius:14px;padding:15px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opt:active,.opt:hover{border-color:var(--pink);background:#fdeef0}
 .diag-start{text-align:center}
-.diag-start .big{font-size:44px;font-family:"Shippori Mincho",serif;color:var(--rose-deep)}
+.diag-start .big{font-size:44px;font-family:"Shippori Mincho",serif;color:var(--pink-deep)}
 .hidden{display:none!important}
 /* result */
-.result-card{border:1.5px solid var(--gold);border-radius:18px;padding:30px 22px;background:linear-gradient(180deg,#fffaf3,#fff)}
-.result-type{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;text-align:center;color:var(--rose-deep);margin:8px 0 16px}
+.result-card{border:1.5px solid #eec3cb;border-radius:20px;padding:26px 20px;background:linear-gradient(180deg,#fff7f8,#fff)}
+.result-type{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;text-align:center;color:var(--pink-deep);margin:8px 0 16px}
 .result-empathy{font-size:15px;margin-bottom:16px}
-.result-why{font-size:15px;background:var(--beige);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.result-why{font-size:15px;background:#fdeef0;border-radius:14px;padding:16px 18px;margin-bottom:16px}
 .result-try{font-size:15px}
-.result-try b{color:var(--rose-deep)}
+.result-try b{color:var(--pink-deep)}
 .result-close{margin-top:18px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:16px}
 /* trust */
-.trust{background:var(--beige)}
-.trust figure{margin-bottom:18px}
-.trust figcaption{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
-.trust img{border-radius:14px}
-.ph-box{border:1.5px dashed var(--gold);border-radius:14px;padding:34px 16px;text-align:center;color:var(--sub);font-size:14px;background:#fff;margin-bottom:18px}
+.trust{background:rgba(255,255,255,.45)}
+.trust figure{margin-bottom:20px;background:#fff;padding:10px;border-radius:22px;box-shadow:0 10px 24px rgba(192,106,125,.12)}
+.trust figcaption{font-size:12px;color:var(--sub);text-align:center;padding:10px 4px 4px}
+.trust img{border-radius:15px}
+.ph-box{border:1.5px dashed #dfa5b1;border-radius:18px;padding:32px 16px;text-align:center;color:var(--sub);font-size:14px;background:rgba(255,255,255,.7);margin-bottom:16px}
+.ba-pair{display:flex;gap:12px}
+.ba-pair figure{flex:1;margin-bottom:0}
+.ba-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.15em;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.ba-tag.before{background:#e8dedd;color:#8a7470}
+.ba-tag.after{background:var(--pink-grad);color:#fff}
+.ba-head{font-family:"Shippori Mincho",serif;font-size:18px;font-weight:600;text-align:center;margin:26px 0 14px}
+.ba-head:first-of-type{margin-top:0}
 /* teacher */
-.teacher-photo img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.teacher-photo{background:#fff;padding:10px;border-radius:22px;box-shadow:0 10px 24px rgba(192,106,125,.12)}
+.teacher-photo img{border-radius:15px;aspect-ratio:4/3;object-fit:cover;object-position:top}
 .teacher-name{font-family:"Shippori Mincho",serif;font-size:22px;text-align:center;margin:20px 0 4px}
 .teacher-role{text-align:center;color:var(--sub);font-size:13px;margin-bottom:18px}
 .teacher-points{list-style:none}
 .teacher-points li{padding:12px 4px;border-bottom:1px dashed var(--line);font-size:15px}
 .teacher-points li:last-child{border-bottom:none}
 /* lesson */
-.lesson{background:linear-gradient(180deg,#f7f0e8,#efe3d5)}
-.lesson-box{background:#fff;border-radius:16px;padding:24px 20px;margin-bottom:18px}
+.lesson{background:rgba(255,255,255,.45)}
+.lesson-box{background:#fff;border-radius:20px;padding:24px 20px;margin-bottom:16px;box-shadow:0 10px 24px rgba(192,106,125,.10)}
 .lesson-box dl{display:grid;grid-template-columns:86px 1fr;row-gap:10px;font-size:15px}
-.lesson-box dt{color:var(--rose-deep);font-weight:700}
+.lesson-box dt{color:var(--pink-deep);font-weight:700}
 .safe{list-style:none}
 .safe li{font-size:15px;padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
 .safe li:last-child{border-bottom:none}
-.safe li::before{content:"✓";position:absolute;left:4px;color:var(--rose);font-weight:700}
+.safe li::before{content:"✓";position:absolute;left:4px;color:var(--pink);font-weight:700}
 .seats{text-align:center;font-family:"Shippori Mincho",serif;font-size:19px;margin-top:8px}
-.seats b{color:var(--rose-deep);font-size:24px}
+.seats b{color:var(--pink-deep);font-size:24px}
 /* faq */
 .faq details{border-bottom:1px solid var(--line);padding:16px 2px}
 .faq summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none}
-.faq summary::before{content:"Q. ";color:var(--rose)}
+.faq summary::before{content:"Q. ";color:var(--pink)}
 .faq details p{font-size:14px;color:var(--sub);margin-top:8px}
 /* final */
-.final{background:var(--beige);text-align:center}
+.final{background:rgba(255,255,255,.45);text-align:center}
 .final p{font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.7}
 footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
 </style>
@@ -126,6 +139,11 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
     <p>今の私に似合うメイクを、自分の手でできるようになるために。<br>まずは無料の診断から始めてみませんか。</p>
     <a class="btn" href="#worries">メイク迷子診断を受ける<small>無料・8問・約2分</small></a>
     <p class="note">今の私に似合うメイクが分かる診断です</p>
+    <div class="fv-points">
+      <div class="pt"><b>診断</b>似合うメイクが分かる</div>
+      <div class="pt"><b>プレゼント</b>見直しシートつき</div>
+      <div class="pt"><b>無料レッスン</b>Zoom・60分</div>
+    </div>
   </div>
 </header>
 
@@ -179,8 +197,27 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
 
 <!-- ===== 4. 信用づくり ===== -->
 <section class="trust">
-  <p class="label">LESSON</p>
-  <h2>レッスンの様子</h2>
+  <p class="label">BEFORE / AFTER</p>
+  <h2>メイクが変わると、<br>印象はここまで変わります</h2>
+  <p class="ba-head">お客様のビフォーアフター</p>
+  <figure>
+    <img src="ba-customer-pair.jpg" alt="お客様のビフォーアフター">
+    <figcaption>左：レッスン前／右：レッスン後（※仕上がり例です）</figcaption>
+  </figure>
+  <p class="ba-head">講師はる自身の変化</p>
+  <div class="ba-pair">
+    <figure>
+      <span class="ba-tag before">BEFORE</span>
+      <img src="ba-haru-old-closeup2.jpg" alt="はるの昔の写真">
+      <figcaption>昔の私。メイクは自己流のままでした</figcaption>
+    </figure>
+    <figure>
+      <span class="ba-tag after">AFTER</span>
+      <img src="ba-haru-after-lip.jpg" alt="今のはる">
+      <figcaption>「今の自分に似合う」を知ってから</figcaption>
+    </figure>
+  </div>
+  <p class="ba-head">レッスンの様子</p>
   <figure>
     <img src="13-lesson-scene.jpg" alt="実際のレッスンの様子">
     <figcaption>実際のレッスンの様子（お一人ずつ、その方に合わせて進めます）</figcaption>
@@ -189,7 +226,6 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
     <img src="02-mirror-makeup.jpg" alt="鏡の前でメイクを確認する様子">
     <figcaption>鏡の前で、自分の手で仕上げていきます</figcaption>
   </figure>
-  <div class="ph-box">ビフォーアフター写真は準備中です<br>（実際の変化の写真を掲載します）</div>
   <div class="ph-box">メイク実演の動画は準備中です<br>（30〜60秒のショート動画を掲載します）</div>
   <p class="lead">写真はすべて、実際のレッスン・実演のものです。</p>
 </section>
