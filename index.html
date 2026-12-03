@@ -43,6 +43,8 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .btn:active{transform:scale(.98)}
 .btn small{display:block;font-size:12px;font-weight:500;opacity:.92;margin-top:2px}
 .note{text-align:center;font-size:12px;color:var(--sub);margin-top:12px}
+.fv-img a{display:block}
+.img-sec{padding:0}
 /* FV */
 .fv{padding:30px 24px 52px}
 .fv-photo{position:relative;background:var(--card);border-radius:26px;padding:10px;box-shadow:var(--shadow)}
@@ -128,34 +130,14 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
 <div class="page">
 
 <!-- ===== 1. ファーストビュー ===== -->
-<header class="fv">
-  <div class="fv-photo">
-    <img src="03-portrait-black-bust.jpg" alt="メイク講師 はる">
-    <span class="fv-badge">35〜50歳の女性のためのオンラインメイクレッスン</span>
-  </div>
-  <div class="fv-copy">
-    <p class="label">MAKEUP DIAGNOSIS</p>
-    <h1>昔はしっくりきたメイクが、<br>今は<span class="u">なんだか違う</span>。</h1>
-    <p>今の私に似合うメイクを、自分の手でできるようになるために。<br>まずは無料の診断から始めてみませんか。</p>
-    <a class="btn" href="#worries">メイク迷子診断を受ける<small>無料・8問・約2分</small></a>
-    <p class="note">今の私に似合うメイクが分かる診断です</p>
-    <div class="fv-points">
-      <div class="pt"><b>診断</b>似合うメイクが分かる</div>
-      <div class="pt"><b>プレゼント</b>見直しシートつき</div>
-      <div class="pt"><b>無料レッスン</b>Zoom・60分</div>
-    </div>
-  </div>
+<header class="fv-img">
+  <a href="#worries"><img src="design-fv.jpg" alt="昔はしっくりきたメイクが、今はなんだか違う。今の私に似合うメイクを、自分の手でできるようになるために。まずは無料の診断から始めてみませんか。メイク迷子診断を受ける（無料・8問・約2分）"></a>
+  <img src="design-points.jpg" alt="診断：似合うメイクが分かる／プレゼント：見直しシートつき／無料メイクレッスン：Zoom・60分">
 </header>
 
 <!-- ===== 2. 悩み共感 ===== -->
-<section class="worries" id="worries">
-  <p class="label">WORRIES</p>
-  <h2>こんなこと、ありませんか？</h2>
-  <div class="worry"><span class="num">01</span><p>20代の頃から、メイクのやり方がほとんど変わっていない</p></div>
-  <div class="worry"><span class="num">02</span><p>くすみやたるみを隠そうとすると、余計に厚塗りに見える</p></div>
-  <div class="worry"><span class="num">03</span><p>写真に写った自分を見て「老けたな」と思うことが増えた</p></div>
-  <p class="closing">それは、あなたのセンスの問題ではありません。</p>
-  <a class="btn" href="#diagnosis">当てはまるかも、と思ったら<small>メイク迷子診断へ（無料・8問）</small></a>
+<section class="img-sec" id="worries">
+  <a href="#diagnosis"><img src="design-worries.jpg" alt="こんなこと、ありませんか？ 01 20代の頃から、メイクのやり方がほとんど変わっていない 02 くすみやたるみを隠そうとすると、余計に厚塗りに見える 03 写真に写った自分を見て「老けたな」と思うことが増えた。それは、あなたのセンスの問題ではありません。当てはまるかも、と思ったらメイク迷子診断へ（無料・8問）"></a>
 </section>
 
 <!-- ===== 3. 診断 ===== -->
