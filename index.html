@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メイク迷子診断｜今の私に似合うメイクが分かる</title>
+<meta name="description" content="昔はしっくりきたメイクが、今はなんだか違う。35〜50歳の女性のための無料「メイク迷子診断」と、オンライン無料マンツーマンレッスンのご案内です。">
+<!-- ===== 計測タグ（公開前に実IDへ差し替え） =====
+  GTM: GTM-XXXXXXX / GA4: G-XXXXXXXXXX / Meta Pixel: 000000000000000
+  イベントは dataLayer へ送信： diagnosis_start / diagnosis_answer / diagnosis_complete / result_view / line_click / lesson_click
+-->
+<script>
+window.dataLayer = window.dataLayer || [];
+function track(ev, params){ window.dataLayer.push(Object.assign({event: ev}, params||{})); }
+var LINE_URL = "#line-coming"; /* ← 公開前に公式LINE（エルメ）の登録URLへ差し替え */
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3d3230; --sub:#7a6a64; --rose:#b0715f; --rose-deep:#96543f;
+  --gold:#c2a164; --bg:#fffdfb; --beige:#f7f0e8; --beige2:#efe3d5; --line:#e4d7c8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:#e9e2d9;line-height:1.8;font-size:16px}
+.page{max-width:480px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(60,40,30,.15)}
+img{display:block;width:100%;height:auto}
+section{padding:56px 24px}
+h1,h2{font-family:"Shippori Mincho",serif;font-weight:600;line-height:1.45;letter-spacing:.02em}
+.label{font-size:11px;letter-spacing:.35em;color:var(--rose);text-align:center;margin-bottom:14px;font-weight:700}
+h2{font-size:26px;text-align:center;margin-bottom:20px}
+.lead{text-align:center;color:var(--sub);font-size:15px}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#c07f68,#a35a41);color:#fff;font-weight:700;font-size:17px;padding:18px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(163,90,65,.35);margin:26px auto 0;max-width:340px;border:none;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn small{display:block;font-size:12px;font-weight:500;opacity:.9;margin-top:2px}
+.note{text-align:center;font-size:12px;color:var(--sub);margin-top:12px}
+/* FV */
+.fv{padding:0 0 48px}
+.fv-photo{position:relative}
+.fv-photo img{aspect-ratio:4/4.6;object-fit:cover;object-position:top}
+.fv-badge{position:absolute;top:16px;left:16px;background:rgba(255,253,251,.92);border:1px solid var(--gold);color:var(--rose-deep);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;letter-spacing:.08em}
+.fv-copy{padding:34px 24px 0;text-align:center}
+.fv-copy .label{margin-bottom:10px}
+.fv-copy h1{font-size:31px;margin-bottom:16px}
+.fv-copy h1 .u{background:linear-gradient(transparent 62%, #f3d9c8 62%)}
+.fv-copy p{color:var(--sub);font-size:15px}
+/* worries */
+.worries{background:var(--beige)}
+.worry{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+.worry .num{font-family:"Shippori Mincho",serif;color:var(--gold);font-size:22px;line-height:1.2}
+.worry p{font-size:15px}
+.worries .closing{text-align:center;font-family:"Shippori Mincho",serif;font-size:18px;margin-top:24px}
+/* diagnosis */
+.diag-card{border:1.5px solid var(--beige2);border-radius:18px;padding:28px 20px;background:#fff;box-shadow:0 10px 30px rgba(120,90,70,.08)}
+.diag-progress{height:6px;background:var(--beige2);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.diag-progress i{display:block;height:100%;background:var(--rose);width:0;transition:width .4s}
+.diag-q{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:600;margin-bottom:18px;line-height:1.5}
+.diag-q .qn{color:var(--rose);font-size:13px;letter-spacing:.2em;display:block;margin-bottom:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opt:active,.opt:hover{border-color:var(--rose);background:#fdf3ec}
+.diag-start{text-align:center}
+.diag-start .big{font-size:44px;font-family:"Shippori Mincho",serif;color:var(--rose-deep)}
+.hidden{display:none!important}
+/* result */
+.result-card{border:1.5px solid var(--gold);border-radius:18px;padding:30px 22px;background:linear-gradient(180deg,#fffaf3,#fff)}
+.result-type{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;text-align:center;color:var(--rose-deep);margin:8px 0 16px}
+.result-empathy{font-size:15px;margin-bottom:16px}
+.result-why{font-size:15px;background:var(--beige);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.result-try{font-size:15px}
+.result-try b{color:var(--rose-deep)}
+.result-close{margin-top:18px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:16px}
+/* trust */
+.trust{background:var(--beige)}
+.trust figure{margin-bottom:18px}
+.trust figcaption{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.trust img{border-radius:14px}
+.ph-box{border:1.5px dashed var(--gold);border-radius:14px;padding:34px 16px;text-align:center;color:var(--sub);font-size:14px;background:#fff;margin-bottom:18px}
+/* teacher */
+.teacher-photo img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.teacher-name{font-family:"Shippori Mincho",serif;font-size:22px;text-align:center;margin:20px 0 4px}
+.teacher-role{text-align:center;color:var(--sub);font-size:13px;margin-bottom:18px}
+.teacher-points{list-style:none}
+.teacher-points li{padding:12px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.teacher-points li:last-child{border-bottom:none}
+/* lesson */
+.lesson{background:linear-gradient(180deg,#f7f0e8,#efe3d5)}
+.lesson-box{background:#fff;border-radius:16px;padding:24px 20px;margin-bottom:18px}
+.lesson-box dl{display:grid;grid-template-columns:86px 1fr;row-gap:10px;font-size:15px}
+.lesson-box dt{color:var(--rose-deep);font-weight:700}
+.safe{list-style:none}
+.safe li{font-size:15px;padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.safe li:last-child{border-bottom:none}
+.safe li::before{content:"✓";position:absolute;left:4px;color:var(--rose);font-weight:700}
+.seats{text-align:center;font-family:"Shippori Mincho",serif;font-size:19px;margin-top:8px}
+.seats b{color:var(--rose-deep);font-size:24px}
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:16px 2px}
+.faq summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.faq summary::before{content:"Q. ";color:var(--rose)}
+.faq details p{font-size:14px;color:var(--sub);margin-top:8px}
+/* final */
+.final{background:var(--beige);text-align:center}
+.final p{font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.7}
+footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ===== 1. ファーストビュー ===== -->
+<header class="fv">
+  <div class="fv-photo">
+    <img src="03-portrait-black-bust.jpg" alt="メイク講師 はる">
+    <span class="fv-badge">35〜50歳の女性のためのオンラインメイクレッスン</span>
+  </div>
+  <div class="fv-copy">
+    <p class="label">MAKEUP DIAGNOSIS</p>
+    <h1>昔はしっくりきたメイクが、<br>今は<span class="u">なんだか違う</span>。</h1>
+    <p>今の私に似合うメイクを、自分の手でできるようになるために。<br>まずは無料の診断から始めてみませんか。</p>
+    <a class="btn" href="#worries">メイク迷子診断を受ける<small>無料・8問・約2分</small></a>
+    <p class="note">今の私に似合うメイクが分かる診断です</p>
+  </div>
+</header>
+
+<!-- ===== 2. 悩み共感 ===== -->
+<section class="worries" id="worries">
+  <p class="label">WORRIES</p>
+  <h2>こんなこと、ありませんか？</h2>
+  <div class="worry"><span class="num">01</span><p>20代の頃から、メイクのやり方がほとんど変わっていない</p></div>
+  <div class="worry"><span class="num">02</span><p>くすみやたるみを隠そうとすると、余計に厚塗りに見える</p></div>
+  <div class="worry"><span class="num">03</span><p>写真に写った自分を見て「老けたな」と思うことが増えた</p></div>
+  <p class="closing">それは、あなたのセンスの問題ではありません。</p>
+  <a class="btn" href="#diagnosis">当てはまるかも、と思ったら<small>メイク迷子診断へ（無料・8問）</small></a>
+</section>
+
+<!-- ===== 3. 診断 ===== -->
+<section id="diagnosis">
+  <p class="label">DIAGNOSIS</p>
+  <h2>メイク迷子診断</h2>
+  <p class="lead">8つの質問に答えるだけ。今のメイクが「しっくりこない理由」と、最初に見直すべき場所が分かります。</p>
+
+  <div class="diag-card" style="margin-top:28px">
+    <!-- スタート画面 -->
+    <div id="diagStart" class="diag-start">
+      <p class="big">8問</p>
+      <p style="color:var(--sub);font-size:14px">直感で選んでください。正解・不正解はありません。</p>
+      <button class="btn" id="startBtn" type="button">診断をはじめる</button>
+    </div>
+    <!-- 質問画面 -->
+    <div id="diagMain" class="hidden">
+      <div class="diag-progress"><i id="progBar"></i></div>
+      <p class="diag-q"><span class="qn" id="qNum">Q1 / 5</span><span id="qText"></span></p>
+      <div id="optBox"></div>
+    </div>
+    <!-- 結果画面 -->
+    <div id="diagResult" class="hidden">
+      <p class="label" style="margin-bottom:4px">YOUR TYPE</p>
+      <p id="rAge" style="text-align:center;color:var(--sub);font-size:13px"></p>
+      <p class="result-type" id="rType"></p>
+      <div class="result-card">
+        <p class="result-empathy" id="rEmpathy"></p>
+        <div class="result-why" id="rWhy"></div>
+        <p class="result-try" id="rTry"></p>
+        <p class="result-close" id="rClose"></p>
+      </div>
+      <p style="font-size:14px;text-align:center;margin-top:20px">詳しい診断結果と、あなたのタイプ専用の<br><b>「メイク見直しシート」</b>をLINEでお渡しします。</p>
+      <a class="btn line-cta" href="#">LINEで詳しい結果を受け取る<small>プレゼント「メイク見直しシート」つき</small></a>
+      <p class="note">登録は無料です。しつこい配信はしません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. 信用づくり ===== -->
+<section class="trust">
+  <p class="label">LESSON</p>
+  <h2>レッスンの様子</h2>
+  <figure>
+    <img src="13-lesson-scene.jpg" alt="実際のレッスンの様子">
+    <figcaption>実際のレッスンの様子（お一人ずつ、その方に合わせて進めます）</figcaption>
+  </figure>
+  <figure>
+    <img src="02-mirror-makeup.jpg" alt="鏡の前でメイクを確認する様子">
+    <figcaption>鏡の前で、自分の手で仕上げていきます</figcaption>
+  </figure>
+  <div class="ph-box">ビフォーアフター写真は準備中です<br>（実際の変化の写真を掲載します）</div>
+  <div class="ph-box">メイク実演の動画は準備中です<br>（30〜60秒のショート動画を掲載します）</div>
+  <p class="lead">写真はすべて、実際のレッスン・実演のものです。</p>
+</section>
+
+<!-- ===== 5. 講師紹介 ===== -->
+<section>
+  <p class="label">TEACHER</p>
+  <h2>講師紹介</h2>
+  <div class="teacher-photo"><img src="04-outdoor-smile.jpg" alt="講師 はる"></div>
+  <p class="teacher-name">はる</p>
+  <p class="teacher-role">メイクレッスン講師／京都在住・オンラインで全国対応</p>
+  <ul class="teacher-points">
+    <li>私自身、メイクで自分に自信が持てるようになり、恋愛も仕事も好転しました。</li>
+    <li>メイクは「盛る」ものではなく、今の自分に似合う形に「更新」するものだと思っています。</li>
+    <li>難しいテクニックより、明日の朝から自分で再現できることを大切にしています。</li>
+  </ul>
+</section>
+
+<!-- ===== 6. 無料レッスン案内 ===== -->
+<section class="lesson" id="lesson">
+  <p class="label">FREE LESSON</p>
+  <h2>まずは無料マンツーマンレッスンで<br>体験してください</h2>
+  <div class="lesson-box">
+    <dl>
+      <dt>形式</dt><dd>Zoom（オンライン）・マンツーマン</dd>
+      <dt>時間</dt><dd>60分</dd>
+      <dt>内容</dt><dd>お悩みのカウンセリング／あなたに似合うメイクの軸の提示／ポイントメイクの実演</dd>
+      <dt>持ち物</dt><dd>いつものメイク道具と鏡（手持ちのコスメで大丈夫です）</dd>
+      <dt>料金</dt><dd><b>無料</b></dd>
+    </dl>
+  </div>
+  <div class="lesson-box">
+    <ul class="safe">
+      <li>その場で何かを決める必要はありません</li>
+      <li>強引な勧誘はしません（合わないと思ったら、それで終わりで大丈夫です）</li>
+      <li>新しいコスメを買う必要はありません</li>
+    </ul>
+  </div>
+  <p class="seats">今月の募集は <b>5名</b> まで</p>
+  <a class="btn lesson-cta" href="#">LINEで無料レッスンを申し込む<small>診断結果の受け取りもこちらから</small></a>
+  <p class="note">申込みはLINEから。日程は個別に調整します。</p>
+</section>
+
+<!-- ===== 7. FAQ ===== -->
+<section class="faq">
+  <p class="label">FAQ</p>
+  <h2>よくあるご質問</h2>
+  <details><summary>メイク初心者でも大丈夫ですか？</summary><p>大丈夫です。むしろ変なクセがついていない分、吸収が早い方も多いです。</p></details>
+  <details><summary>手持ちのコスメでいいですか？</summary><p>はい。まずは今お持ちのもので大丈夫です。買い足しが必要な場合も、無理のない範囲でご提案します。</p></details>
+  <details><summary>Zoomはどうやって受けますか？</summary><p>スマホ・タブレット・パソコンのいずれかで受けられます。申込み後にURLをお送りします。鏡と、いつものメイク道具をご用意ください。</p></details>
+  <details><summary>本当に無料ですか？</summary><p>無料です。レッスンの最後に、ご希望の方にだけ継続講座のご案内をします。</p></details>
+  <details><summary>顔を出すのが恥ずかしいのですが…</summary><p>最初はみなさん同じです。マンツーマンで、他の方に見られることはありません。</p></details>
+</section>
+
+<!-- ===== 8. 最終CTA ===== -->
+<section class="final">
+  <p>「今の私に似合うメイク」は、<br>診断から始まります。</p>
+  <a class="btn" href="#diagnosis">メイク迷子診断を受ける<small>無料・8問・約2分</small></a>
+</section>
+
+<footer>
+  <p>自愛美容×惹き寄せメイク講座<br>運営：はる（京都）</p>
+</footer>
+</div>
+
+<script>
+var QUESTIONS = [
+  { q:"メイクのやり方は、いつ頃から大きく変えていませんか？",
+    opts:[
+      {t:"20代の頃からほぼ同じ", s:{A:1,B:1}},
+      {t:"30代前半から同じ", s:{B:1}},
+      {t:"ちょこちょこ変えているけど、しっくりこない", s:{D:1}},
+      {t:"最近はほぼすっぴんに近い", s:{C:1}} ]},
+  { q:"年代を教えてください",
+    opts:[
+      {t:"35〜39歳", age:"30代後半"},
+      {t:"40代", age:"40代"},
+      {t:"50代", age:"50代"},
+      {t:"60代以上", age:"60代以上"} ]},
+  { q:"朝、鏡の前でいちばん納得がいかないのは？",
+    opts:[
+      {t:"眉が決まらない・左右で違う", s:{A:3}},
+      {t:"ベースメイク（くすみ・毛穴・たるみが隠れない）", s:{B:3}},
+      {t:"目元がぼんやりして見える", s:{C:3}},
+      {t:"チークやリップの色が浮く・顔色が悪く見える", s:{C:2,D:1}} ]},
+  { q:"色もの（チーク・リップ・アイシャドウ）で困ることは？",
+    opts:[
+      {t:"リップの色が浮いて見える", s:{C:2}},
+      {t:"チークの入れる場所が分からない", s:{C:2}},
+      {t:"アイシャドウが汚く見える・腫れぼったい", s:{C:1,D:1}},
+      {t:"色ものはあまり使わない", s:{D:1}} ]},
+  { q:"コスメはどうやって選ぶことが多いですか？",
+    opts:[
+      {t:"昔から同じものを使い続けている", s:{A:1}},
+      {t:"何が合うか分からず、買って失敗することがある", s:{C:1}},
+      {t:"SNSや雑誌で話題のものを買う", s:{D:2}},
+      {t:"店員さんのおすすめで買う", s:{D:1}} ]},
+  { q:"夕方になると一番気になるのは？",
+    opts:[
+      {t:"顔全体がくすんで見える", s:{B:2}},
+      {t:"ファンデがヨレる・毛穴落ちする", s:{B:1}},
+      {t:"乾燥して粉っぽくなる", s:{B:1}},
+      {t:"特に気にならない", s:{}} ]},
+  { q:"人に会う日や写真を撮る日、ふと思うことは？", empathy:true,
+    opts:[
+      {t:"老けて見えないか不安になる", e:"人に会う日、「老けて見えないか」と不安になる。その感覚は正しいです。原因は年齢ではなく、メイクの更新が止まっていることです。"},
+      {t:"疲れて見えると言われそうで気になる", e:"「疲れて見える」と言われそうで気になる日々。それは体調のせいではなく、ベースメイクの色と量の問題かもしれません。"},
+      {t:"昔の写真と比べて落ち込む", e:"昔の写真と比べて落ち込むのは、あなたが衰えたからではありません。顔が変わったのに、メイクが昔のまま止まっているからです。"},
+      {t:"あまり気にならない", e:"大きな不満はないけれど、なんとなくしっくりこない。その「なんとなく」には、ちゃんと理由があります。"} ]},
+  { q:"どんな印象に近づきたいですか？", closing:true,
+    opts:[
+      {t:"若々しく、明るく見せたい", c:"若々しく明るく見せる鍵は、あなたのタイプの「見直しポイント」にあります。"},
+      {t:"上品で大人の女性らしく見せたい", c:"上品な大人の印象は、足すことより「整える」ことで生まれます。"},
+      {t:"可愛らしさも残したい", c:"可愛らしさは年齢で失うものではなく、入れ方で取り戻せるものです。"},
+      {t:"見た目より、まず自分に自信を持ちたい", c:"自信は、鏡の前で「今日の私、いい感じ」と思える朝から生まれます。"} ]}
+];
+var TYPES = {
+  A:{ name:"眉から見直すタイプ",
+      why:"顔の印象の8割は眉で決まります。あなたのメイクが古く見える一番の原因は、20代の眉の描き方が今の骨格に合っていないことです。",
+      try_:"<b>明日試せること：</b>眉の下のラインだけを先に描いてから、中を埋めてみてください。" },
+  B:{ name:"ベースから見直すタイプ",
+      why:"隠そうとして厚くなるほど、くすみとたるみは目立ちます。問題はファンデーションの性能ではなく、塗る場所と量です。",
+      try_:"<b>明日試せること：</b>ファンデは顔の中心だけに置き、外側はスポンジの余りで伸ばしてみてください。" },
+  C:{ name:"色と位置から見直すタイプ",
+      why:"似合う色が変わったのではなく、色を入れる位置が顔の変化についていけていません。若い頃の位置のままだと、チークもアイシャドウも下がって見えます。",
+      try_:"<b>明日試せること：</b>チークを今より指1本分、上に入れてみてください。" },
+  D:{ name:"手順を絞る（引き算）タイプ",
+      why:"足し算のメイクを続けると、どこが問題か分からなくなります。あなたに必要なのは新しいコスメではなく、やめる順番を決めることです。",
+      try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
+};
+var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"" };
+var startBtn=document.getElementById('startBtn'), diagStart=document.getElementById('diagStart'),
+    diagMain=document.getElementById('diagMain'), diagResult=document.getElementById('diagResult'),
+    qNum=document.getElementById('qNum'), qText=document.getElementById('qText'),
+    optBox=document.getElementById('optBox'), progBar=document.getElementById('progBar');
+startBtn.addEventListener('click', function(){
+  track('diagnosis_start');
+  diagStart.classList.add('hidden'); diagMain.classList.remove('hidden'); showQ();
+});
+function showQ(){
+  var cur = QUESTIONS[state.i];
+  qNum.textContent = "Q" + (state.i+1) + " / 8";
+  qText.textContent = cur.q;
+  progBar.style.width = (state.i/8*100) + "%";
+  optBox.innerHTML = "";
+  cur.opts.forEach(function(o){
+    var b=document.createElement('button'); b.type="button"; b.className="opt"; b.textContent=o.t;
+    b.addEventListener('click', function(){ answer(cur, o); });
+    optBox.appendChild(b);
+  });
+}
+function answer(cur, o){
+  track('diagnosis_answer', {question: state.i+1});
+  if(o.s){ for(var k in o.s){ state.score[k]+=o.s[k]; } }
+  if(o.e) state.empathy = o.e;
+  if(o.c) state.closing = o.c;
+  if(o.age) state.age = o.age;
+  state.i++;
+  if(state.i < QUESTIONS.length){ showQ(); return; }
+  progBar.style.width = "100%";
+  var best="A", max=-1, order=["A","B","C","D"];
+  order.forEach(function(k){ if(state.score[k]>max){ max=state.score[k]; best=k; } });
+  var T = TYPES[best];
+  document.getElementById('rAge').textContent = state.age ? state.age + "のあなたの診断結果" : "あなたの診断結果";
+  document.getElementById('rType').textContent = T.name;
+  document.getElementById('rEmpathy').textContent = state.empathy;
+  document.getElementById('rWhy').textContent = T.why;
+  document.getElementById('rTry').innerHTML = T.try_;
+  document.getElementById('rClose').textContent = state.closing + " ただし、似合う色と入れる位置は顔ごとに違います。あなたの顔で実際にやるとどうなるかは、無料マンツーマンレッスンでお見せします。";
+  diagMain.classList.add('hidden'); diagResult.classList.remove('hidden');
+  track('diagnosis_complete', {type: best});
+  track('result_view', {type: best});
+  diagResult.scrollIntoView({behavior:"smooth", block:"center"});
+}
+document.querySelectorAll('.line-cta').forEach(function(a){
+  a.setAttribute('href', LINE_URL);
+  a.addEventListener('click', function(){ track('line_click'); });
+});
+document.querySelectorAll('.lesson-cta').forEach(function(a){
+  a.setAttribute('href', LINE_URL);
+  a.addEventListener('click', function(){ track('lesson_click'); });
+});
+track('lp_view');
+</script>
+</body>
+</html>
