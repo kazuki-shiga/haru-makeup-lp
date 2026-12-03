@@ -96,6 +96,17 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .ba-tag.after{background:var(--pink-grad);color:#fff}
 .ba-head{font-family:"Shippori Mincho",serif;font-size:18px;font-weight:600;text-align:center;margin:26px 0 14px}
 .ba-head:first-of-type{margin-top:0}
+/* voices */
+.voices{background:rgba(255,255,255,.45)}
+.voice{background:#fff;border-radius:20px;padding:22px 20px;margin-bottom:16px;box-shadow:0 10px 24px rgba(192,106,125,.10)}
+.voice .who{font-weight:700;color:var(--pink-deep);font-size:14px;margin-bottom:8px}
+.voice p{font-size:15px}
+.voice-mini{background:linear-gradient(180deg,#fff7f8,#fff);border:1.5px solid #eec3cb;border-radius:16px;padding:18px;text-align:center;margin-bottom:12px}
+.voice-mini p{font-size:15px;font-family:"Shippori Mincho",serif}
+.voice-mini .who{font-size:12px;color:var(--sub);margin-top:6px;font-family:"Zen Kaku Gothic New",sans-serif}
+.career{display:flex;gap:10px;margin:18px 0 4px}
+.career .cr{flex:1;background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 8px 20px rgba(192,106,125,.10);font-size:12px;color:var(--sub)}
+.career .cr b{display:block;font-size:20px;color:var(--pink-deep);font-family:"Shippori Mincho",serif}
 /* teacher */
 .teacher-photo{background:#fff;padding:10px;border-radius:22px;box-shadow:0 10px 24px rgba(192,106,125,.12)}
 .teacher-photo img{border-radius:15px;aspect-ratio:4/3;object-fit:cover;object-position:top}
@@ -193,6 +204,32 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
   <p class="lead">写真はすべて、実際のレッスン・実演のものです。</p>
 </section>
 
+<!-- ===== 4.5 受講生の声 ===== -->
+<section class="voices">
+  <p class="label">VOICES</p>
+  <h2>受講生の声</h2>
+  <div class="voice">
+    <p class="who">Aさん（30代・会社員）</p>
+    <p>メイクレッスンを受けるまで、メイクが何年も同じで悩んでいました。レッスンを受けて、一番似合うメイクが分かり自信がもてるようになりました。周りからも褒められる事が増えました。</p>
+  </div>
+  <div class="voice">
+    <p class="who">Bさん（40代・フリーランス）</p>
+    <p>自信がなさすぎて婚活もうまくいかなかった私が、自信を持って行動できるようになりました。メイクだけでなく、マインドも変わりました！</p>
+  </div>
+  <div class="voice">
+    <p class="who">Cさん（30代・主婦）</p>
+    <p>正直、この金額に迷いました。でも一人で試行錯誤していた時間と無駄遣いをしていたコスメ代を考えたら全然高くなかった。むしろ、早く受ければよかった。</p>
+  </div>
+  <div class="voice-mini">
+    <p>「小顔マッサージを続けて、立て続けに3人から『痩せた？』と聞かれました」</p>
+    <p class="who">毎日の美容習慣を続けている受講生さん</p>
+  </div>
+  <div class="voice-mini">
+    <p>「アプリの彼と、結婚もかなり視野に入れてお付き合いすることになりました」</p>
+    <p class="who">恋愛のご報告</p>
+  </div>
+</section>
+
 <!-- ===== 5. 講師紹介 ===== -->
 <section>
   <p class="label">TEACHER</p>
@@ -200,9 +237,15 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
   <div class="teacher-photo"><img src="04-outdoor-smile.jpg" alt="講師 はる"></div>
   <p class="teacher-name">はる</p>
   <p class="teacher-role">メイクレッスン講師／京都在住・オンラインで全国対応</p>
+  <div class="career">
+    <div class="cr"><b>美容部員 8年</b>カウンターでお客様の「似合う」と向き合ってきました</div>
+    <div class="cr"><b>アパレル 12年</b>似合う服とメイク、両方の視点があります</div>
+  </div>
   <ul class="teacher-points">
     <li>私自身、メイクで自分に自信が持てるようになり、恋愛も仕事も好転しました。</li>
     <li>メイクは「盛る」ものではなく、今の自分に似合う形に「更新」するものだと思っています。</li>
+    <li>カラー診断・骨格診断の視点も取り入れながら、その方に似合うメイクを一緒に考えます。</li>
+    <li>「今日はこの服を着たい」「久しぶりに彼に会うから笑顔で過ごしたい」——当日の気持ちまで聞いてメイクを決めるのが、私のレッスンの特徴です。</li>
     <li>難しいテクニックより、明日の朝から自分で再現できることを大切にしています。</li>
   </ul>
 </section>
@@ -236,11 +279,12 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
 <section class="faq">
   <p class="label">FAQ</p>
   <h2>よくあるご質問</h2>
-  <details><summary>メイク初心者でも大丈夫ですか？</summary><p>大丈夫です。むしろ変なクセがついていない分、吸収が早い方も多いです。</p></details>
+  <details><summary>ずっと自己流で、メイクの基本も分かりません。大丈夫ですか？</summary><p>はい、大丈夫です。普段どんなふうにメイクをしているか伺いながら、今いちばん困っているところから一緒に練習します。「眉をどこまで描いたらいいかわからない」「前から使っているチークが、今も似合っているか見てほしい」といったご相談も歓迎です。</p></details>
+  <details><summary>婚活中ではなく、片想い中・復縁希望でも受けられますか？</summary><p>もちろんです。「次に会う日までに綺麗になりたい」「彼の前でも自然に笑えるようになりたい」など、今のお気持ちを聞かせてください。</p></details>
   <details><summary>手持ちのコスメでいいですか？</summary><p>はい。まずは今お持ちのもので大丈夫です。買い足しが必要な場合も、無理のない範囲でご提案します。</p></details>
   <details><summary>Zoomはどうやって受けますか？</summary><p>スマホ・タブレット・パソコンのいずれかで受けられます。申込み後にURLをお送りします。鏡と、いつものメイク道具をご用意ください。</p></details>
   <details><summary>本当に無料ですか？</summary><p>無料です。レッスンの最後に、ご希望の方にだけ継続講座のご案内をします。</p></details>
-  <details><summary>顔を出すのが恥ずかしいのですが…</summary><p>最初はみなさん同じです。マンツーマンで、他の方に見られることはありません。</p></details>
+  <details><summary>講座では、どんなサポートがありますか？</summary><p>5ヶ月の受講期間中は、LINEで何度でもご質問いただけます。「昨日教わった眉を描いてみたけど、眉尻がうまくいかない」など、実際にやってみて困ったタイミングでご相談ください。Zoomレッスンは、お送りする動画で何度でも復習できます。</p></details>
 </section>
 
 <!-- ===== 8. 最終CTA ===== -->
