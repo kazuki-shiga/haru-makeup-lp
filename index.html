@@ -436,7 +436,7 @@ var TYPES = {
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
 var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"" };
-var history = [];
+var qHistory = [];
 var backBtn = document.getElementById('backBtn');
 var diagIntroImg=document.getElementById('diagIntroImg'), diagCard=document.getElementById('diagCard'),
     diagMain=document.getElementById('diagMain'), diagResult=document.getElementById('diagResult'),
@@ -461,8 +461,8 @@ function showQ(){
   backBtn.classList.toggle('hidden', state.i===0);
 }
 backBtn.addEventListener('click', function(){
-  if(!history.length) return;
-  var prev = history.pop();
+  if(!qHistory.length) return;
+  var prev = qHistory.pop();
   state.i = prev.i;
   state.score = prev.score;
   state.empathy = prev.empathy;
@@ -471,7 +471,7 @@ backBtn.addEventListener('click', function(){
   showQ();
 });
 function answer(cur, o){
-  history.push({ i: state.i, score: Object.assign({}, state.score), empathy: state.empathy, closing: state.closing, age: state.age });
+  qHistory.push({ i: state.i, score: Object.assign({}, state.score), empathy: state.empathy, closing: state.closing, age: state.age });
   track('diagnosis_answer', {question: state.i+1});
   if(o.s){ for(var k in o.s){ state.score[k]+=o.s[k]; } }
   if(o.e) state.empathy = o.e;
