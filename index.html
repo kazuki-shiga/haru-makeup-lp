@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>メイク迷子診断｜今の私に似合うメイクが分かる</title>
+<title>メイク迷子診断｜今のメイクで見直したいポイントが分かる</title>
 <meta name="description" content="昔はしっくりきたメイクが、今はなんだか違う。30代・40代の女性のための無料「メイク迷子診断」と、オンライン「無料マンツーマンメイクレッスン」のご案内です。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="メイク迷子診断｜今の私に似合うメイクが分かる">
+<meta property="og:title" content="メイク迷子診断｜今のメイクで見直したいポイントが分かる">
 <meta property="og:description" content="昔はしっくりきたメイクが、今はなんだか違う。無料・8問の診断で「しっくりこない理由」と最初に見直すべき場所が分かります。">
 <meta property="og:image" content="https://kazuki-shiga.github.io/haru-makeup-lp/03-portrait-black-bust.jpg">
 <meta property="og:url" content="https://kazuki-shiga.github.io/haru-makeup-lp/">
@@ -166,6 +166,25 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .final{background:rgba(255,255,255,.45);text-align:center}
 .final p{font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.7}
 footer{padding:28px 24px 40px;text-align:center;color:var(--sub);font-size:12px}
+/* added 2026-12-10 (ChatGPT評価の改善反映) */
+.fv-trust{text-align:center;font-size:13px;color:var(--sub);padding:16px 24px 4px}
+.fv-trust b{color:var(--pink-deep)}
+.diag-trust{margin:0 24px 18px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 20px rgba(192,106,125,.10);font-size:14px}
+.diag-trust b{color:var(--pink-deep)}
+.sheet-list{list-style:none;margin:14px 0 4px;text-align:left}
+.sheet-list li{font-size:14px;padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line)}
+.sheet-list li:last-child{border-bottom:none}
+.sheet-list li::before{content:"✓";position:absolute;left:4px;color:var(--pink);font-weight:700}
+.sheet-sample{background:#fdf6f4;border:1.5px solid #f0d9dc;border-radius:14px;padding:16px 18px;margin-top:16px;text-align:left;font-size:13px}
+.sheet-sample .ss-head{font-weight:700;color:var(--pink-deep);font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+.sheet-sample b{color:var(--pink-deep)}
+.back-btn{display:block;margin:16px auto 0;background:none;border:none;color:var(--sub);font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline}
+.flow-list{list-style:none;counter-reset:flow}
+.flow-list li{font-size:15px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.flow-list li:last-child{border-bottom:none}
+.flow-list .ftime{display:inline-block;background:var(--pink-grad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:8px}
+.footer-info{text-align:left;font-size:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.footer-info b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -180,14 +199,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#worries"><img src="design-fv.jpg" alt="昔はしっくりきたメイクが、今はなんだか違う。今の私に似合うメイクを、自分の手でできるようになるために。まずは無料の診断から始めてみませんか。メイク迷子診断を受ける（無料・8問・約2分）"></a>
   <img src="design-points.jpg" alt="診断：似合うメイクが分かる／プレゼント：見直しシートつき／無料メイクレッスン：Zoom・60分">
 </header>
+<p class="fv-trust">この診断は、<b>美容部員歴8年・アパレル歴12年の講師 はる</b> が考案しました</p>
 
 <!-- ===== 2. 悩み共感 ===== -->
 <section class="img-sec" id="worries">
   <a href="#diagnosis"><img src="design-worries.jpg" alt="こんなこと、ありませんか？ 01 20代の頃から、メイクのやり方がほとんど変わっていない 02 くすみやたるみを隠そうとすると、余計に厚塗りに見える 03 写真に写った自分を見て「老けたな」と思うことが増えた。それは、あなたのセンスの問題ではありません。当てはまるかも、と思ったらメイク迷子診断へ（無料・8問）"></a>
 </section>
 
+<!-- ===== 2.5 生活場面の悩み（テキスト） ===== -->
+<section class="worries" style="padding-top:36px">
+  <p class="label">IN YOUR DAILY LIFE</p>
+  <h2>こんな場面、<br>ありませんか？</h2>
+  <div class="worry"><span class="num">01</span><p>SNSで紹介されていたコスメを買ってみたのに、自分にはなんだか合わない</p></div>
+  <div class="worry"><span class="num">02</span><p>美容部員さんにしてもらったメイクが素敵だったのに、自宅では同じように再現できない</p></div>
+  <div class="worry"><span class="num">03</span><p>メイク動画を見ても、自分の顔にどう当てはめればいいのか分からない</p></div>
+  <p class="closing">その「合わない」は、センスの問題ではありません。<br>今の顔に合わせて、見直す場所が分かるだけで変わります。</p>
+</section>
+
 <!-- ===== 3. 診断 ===== -->
 <section id="diagnosis" style="padding:0">
+  <div class="diag-trust">
+    <p><b>この診断について</b><br>美容部員歴8年・アパレル歴12年の講師 はる が、これまでのレッスンで多く見てきた「しっくりこない理由」をもとに考案しました。カウンターで一人ひとりの顔立ちに合わせて提案してきた視点と、服装とメイクを合わせる印象づくりの視点から、あなたが優先して見直したいポイントを見つけます。</p>
+  </div>
   <img id="diagIntroImg" src="design-diagnosis.jpg" alt="メイク迷子診断。8つの質問に答えるだけ。今のメイクが「しっくりこない理由」と、最初に見直すべき場所が分かります。8問、直感で選んでください。正解・不正解はありません。診断をはじめる" style="cursor:pointer">
   <div style="padding:10px 24px 58px">
   <div class="diag-card hidden" id="diagCard">
@@ -196,6 +229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="diag-progress"><i id="progBar"></i></div>
       <p class="diag-q"><span class="qn" id="qNum">Q1 / 5</span><span id="qText"></span></p>
       <div id="optBox"></div>
+      <button type="button" class="back-btn hidden" id="backBtn">← 前の質問に戻る</button>
     </div>
     <!-- 結果画面 -->
     <div id="diagResult" class="hidden">
@@ -209,8 +243,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="result-close" id="rClose"></p>
       </div>
       <p style="font-size:14px;text-align:center;margin-top:20px">詳しい診断結果と、あなたのタイプ専用の<br><b>「メイク見直しシート」</b>をLINEでお渡しします。</p>
-      <a class="btn line-cta" href="#">LINEで詳しい結果を受け取る<small>プレゼント「メイク見直しシート」つき</small></a>
-      <p class="note">登録は無料です。しつこい配信はしません。</p>
+      <ul class="sheet-list">
+        <li>あなたのタイプの<b>見直しポイント3つ</b>（理由と「どう変えるか」つき）</li>
+        <li><b>明日の朝から使えるチェックリスト</b></li>
+        <li>手持ちコスメの<b>「残す・見直す・買い足す」判定</b></li>
+        <li>講師はるから、あなたへの<b>一言メッセージ</b></li>
+      </ul>
+      <div class="sheet-sample">
+        <p class="ss-head">シートの中身サンプル（眉タイプの一部）</p>
+        <p><b>見直しポイント1：眉尻から描く</b><br>なぜ：眉は、終わりの位置と形が先に決まると全体のバランスが取りやすくなります。眉頭や真ん中から描き始めると、描くたびに長さや形がぶれてしまう状態です。<br>どう変える：最初に眉尻から描いて、眉の終わりの位置を先に決める順番に変えます。</p>
+      </div>
+      <a class="btn line-cta" href="#">LINEで私の見直しシートを受け取る<small>登録後、すぐにお届けします</small></a>
+      <p class="note">登録は無料です。無料レッスンへのお申込みは任意です。ご不要になった場合は、いつでもブロックできます。</p>
     </div>
   </div>
   </div>
@@ -250,18 +294,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="who">Bさん（40代・フリーランス）</p>
     <p>自信がなさすぎて婚活もうまくいかなかった私が、自信を持って行動できるようになりました。メイクだけでなく、マインドも変わりました！</p>
   </div>
-  <div class="voice">
-    <p class="who">Cさん（30代・主婦）</p>
-    <p>正直、この金額に迷いました。でも一人で試行錯誤していた時間と無駄遣いをしていたコスメ代を考えたら全然高くなかった。むしろ、早く受ければよかった。</p>
-  </div>
-  <div class="voice-mini">
-    <p>「小顔マッサージを続けて、立て続けに3人から『痩せた？』と聞かれました」</p>
-    <p class="who">毎日の美容習慣を続けている受講生さん</p>
-  </div>
-  <div class="voice-mini">
-    <p>「アプリの彼と、結婚もかなり視野に入れてお付き合いすることになりました」</p>
-    <p class="who">恋愛のご報告</p>
-  </div>
 </section>
 
 <!-- ===== 5. 講師紹介 ===== -->
@@ -280,6 +312,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     いつものコスメと鏡でご参加いただけます。<br>
     今月の受付は5名までです。
   </p>
+  <div class="lesson-box">
+    <p style="font-weight:700;color:var(--pink-deep);margin-bottom:10px">当日の流れ（60分）</p>
+    <ul class="flow-list">
+      <li><span class="ftime">10分</span>ヒアリング ― 今の悩みと、なりたい印象を伺います</li>
+      <li><span class="ftime">10分</span>今のメイクの見直し ― 優先して直す場所を一緒に確認します</li>
+      <li><span class="ftime">30分</span>マンツーマン実践 ― あなたの顔で、実際に手を動かしながら練習します</li>
+      <li><span class="ftime">10分</span>明日からの振り返り ― 翌朝から自分で再現できるよう、手順を整理します</li>
+    </ul>
+  </div>
+  <div class="lesson-box">
+    <p style="font-weight:700;color:var(--pink-deep);margin-bottom:6px">受けると分かること</p>
+    <ul class="safe">
+      <li>自分の顔で、優先して見直す部分がどこか</li>
+      <li>手持ちのコスメをどう活かせばいいか</li>
+      <li>翌朝から、自分ひとりで再現できるメイクの方法</li>
+    </ul>
+  </div>
   <p style="text-align:center;font-size:13px;color:var(--sub);margin-top:14px">無料レッスンだけのご参加も歓迎です。無理に受講をおすすめすることはありません。</p>
   <a class="btn" href="#diagnosis">まずメイク迷子診断を受ける<small>無料・8問・約2分</small></a>
 </section>
@@ -294,12 +343,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <details><summary>Zoomはどうやって受けますか？</summary><p>スマホ・タブレット・パソコンのいずれかで受けられます。申込み後にURLをお送りします。鏡と、いつものメイク道具をご用意ください。</p></details>
   <details><summary>本当に無料ですか？</summary><p>無料です。レッスンの最後に、ご希望の方にだけ継続講座のご案内をします。</p></details>
   <details><summary>講座では、どんなサポートがありますか？</summary><p>5ヶ月の受講期間中は、LINEで何度でもご質問いただけます。「昨日教わった眉を描いてみたけど、眉尻がうまくいかない」など、実際にやってみて困ったタイミングでご相談ください。Zoomレッスンは、お送りする動画で何度でも復習できます。</p></details>
+  <details><summary>恋愛や婚活が目的でなくても、参加できますか？</summary><p>はい、もちろんです。「今の自分に似合うメイクを知りたい」「朝のメイクをアップデートしたい」といった理由だけでも歓迎です。目的を問わず、お一人ずつ今のお悩みに合わせて進めます。</p></details>
+  <details><summary>当日は、すっぴんで参加するのですか？</summary><p>いつものメイクをした状態でも、すっぴんでも、どちらでも大丈夫です。今のメイクの状態を見せていただくと、見直しポイントが具体的になります。ご不安な点は、LINEでご相談ください。</p></details>
+  <details><summary>顔写真やレッスンの様子が公開されることはありますか？</summary><p>ありません。レッスン中の写真や動画を、本人の許可なく公開することはありません。</p></details>
+  <details><summary>新しいコスメを買う必要がありますか？</summary><p>必要ありません。まずは手持ちのコスメでご参加ください。買い足しがおすすめな場合も、無理のない範囲でご提案します。</p></details>
+  <details><summary>有料講座に申し込まなくても大丈夫ですか？</summary><p>はい、大丈夫です。無料レッスンは、申し込むかどうかに関係なく受けていただけます。継続講座のご案内は、ご希望の方にだけお伝えします。</p></details>
+  <details><summary>日程の変更やキャンセルはできますか？</summary><p>できます。決まった日程の変更やキャンセルは、LINEでご連絡・ご相談ください。</p></details>
 </section>
 
 <!-- ===== 8. 最終CTA ===== -->
 <section class="img-sec">
   <a href="#diagnosis"><img src="design-final.jpg" alt="「今の私に似合うメイク」は、診断から始まります。無料・8問・約2分。メイク迷子診断を受ける。自愛美容×惹き寄せメイク講座 運営：はる（京都）"></a>
 </section>
+
+<!-- ===== 9. 運営者情報・プライバシー ===== -->
+<footer>
+  <div class="footer-info">
+    <p><b>運営者情報</b><br>
+    運営：はる（メイクレッスン講師／京都）<br>
+    お問い合わせ：LINE公式アカウントよりご連絡ください。</p>
+    <p style="margin-top:10px"><b>個人情報の取り扱いについて</b><br>
+    診断の回答内容とLINEの登録情報は、診断結果と「メイク見直しシート」の送付、および無料レッスンのご案内のみに使用します。それ以外の目的で利用したり、第三者に提供したりすることはありません。<br>
+    レッスン時の写真・動画は、本人の許可なく公開することはありません。</p>
+  </div>
+  <p style="margin-top:18px">自愛美容×惹き寄せメイク講座</p>
+</footer>
 </div>
 
 <script>
@@ -342,7 +410,7 @@ var QUESTIONS = [
       {t:"特に気にならない", s:{}} ]},
   { q:"人に会う日や写真を撮る日、ふと思うことは？", empathy:true,
     opts:[
-      {t:"老けて見えないか不安になる", e:"人に会う日、「老けて見えないか」と不安になる。その感覚は正しいです。年齢のせいではなく、メイクが昔のまま止まっているだけかもしれません。"},
+      {t:"老けて見えないか不安になる", e:"人に会う日、「老けて見えないか」と不安になることがあります。メイクがしっくりこないと感じたら、それは今の自分に合わせてメイクを見直すタイミングかもしれません。年齢のせいではなく、メイクが昔のまま止まっているだけかもしれません。"},
       {t:"疲れて見えると言われそうで気になる", e:"「疲れて見える」と言われそうで気になる日々。それは体調のせいではなく、メイクの色や量のバランスかもしれません。"},
       {t:"昔の写真と比べて落ち込む", e:"昔の写真と比べて落ち込むのは、あなたが衰えたからではありません。顔が変わったのに、メイクが昔のまま止まっているだけかもしれません。"},
       {t:"あまり気にならない", e:"大きな不満はないけれど、なんとなくしっくりこない。その「なんとなく」には、ちゃんと理由があります。"} ]},
@@ -368,6 +436,8 @@ var TYPES = {
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
 var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"" };
+var history = [];
+var backBtn = document.getElementById('backBtn');
 var diagIntroImg=document.getElementById('diagIntroImg'), diagCard=document.getElementById('diagCard'),
     diagMain=document.getElementById('diagMain'), diagResult=document.getElementById('diagResult'),
     qNum=document.getElementById('qNum'), qText=document.getElementById('qText'),
@@ -388,8 +458,20 @@ function showQ(){
     b.addEventListener('click', function(){ answer(cur, o); });
     optBox.appendChild(b);
   });
+  backBtn.classList.toggle('hidden', state.i===0);
 }
+backBtn.addEventListener('click', function(){
+  if(!history.length) return;
+  var prev = history.pop();
+  state.i = prev.i;
+  state.score = prev.score;
+  state.empathy = prev.empathy;
+  state.closing = prev.closing;
+  state.age = prev.age;
+  showQ();
+});
 function answer(cur, o){
+  history.push({ i: state.i, score: Object.assign({}, state.score), empathy: state.empathy, closing: state.closing, age: state.age });
   track('diagnosis_answer', {question: state.i+1});
   if(o.s){ for(var k in o.s){ state.score[k]+=o.s[k]; } }
   if(o.e) state.empathy = o.e;
@@ -414,7 +496,7 @@ function answer(cur, o){
 }
 document.querySelectorAll('.line-cta').forEach(function(a){
   a.setAttribute('href', LINE_URL);
-  a.addEventListener('click', function(){ track('line_click'); });
+  a.addEventListener('click', function(){ track('line_click'); if(window.fbq){ fbq('track','Lead'); } });
 });
 document.querySelectorAll('.lesson-cta').forEach(function(a){
   a.setAttribute('href', LINE_URL);
