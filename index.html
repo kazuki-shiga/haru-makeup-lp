@@ -227,7 +227,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- 質問画面 -->
     <div id="diagMain" class="hidden">
       <div class="diag-progress"><i id="progBar"></i></div>
-      <p class="diag-q"><span class="qn" id="qNum">Q1 / 5</span><span id="qText"></span></p>
+      <p class="diag-q"><span class="qn" id="qNum">Q1 / 8</span><span id="qText"></span></p>
       <div id="optBox"></div>
       <button type="button" class="back-btn hidden" id="backBtn">← 前の質問に戻る</button>
     </div>
@@ -386,10 +386,10 @@ var QUESTIONS = [
       {t:"50代", age:"50代"} ]},
   { q:"朝、鏡の前でいちばん納得がいかないのは？",
     opts:[
-      {t:"眉が決まらない・左右で違う", s:{A:3}},
-      {t:"ベースメイク（くすみ・毛穴・たるみが隠れない）", s:{B:3}},
-      {t:"目元がぼんやりして見える", s:{C:3}},
-      {t:"チークやリップの色が浮く・顔色が悪く見える", s:{C:2,D:1}} ]},
+      {t:"眉が決まらない・左右で違う", s:{A:3}, main:"A"},
+      {t:"ベースメイク（くすみ・毛穴・たるみが隠れない）", s:{B:3}, main:"B"},
+      {t:"目元がぼんやりして見える", s:{C:3}, main:"C"},
+      {t:"チークやリップの色が浮く・顔色が悪く見える", s:{C:2,D:1}, main:"C"} ]},
   { q:"色もの（チーク・リップ・アイシャドウ）で困ることは？",
     opts:[
       {t:"リップの色が浮いて見える", s:{C:2}},
@@ -435,7 +435,7 @@ var TYPES = {
       why:"足し算のメイクを続けると、どこが問題か分からなくなります。必要なのは新しいコスメではなく、やめる順番を決めることかもしれません。",
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
-var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"" };
+var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"", q3main:"" };
 var qHistory = [];
 var backBtn = document.getElementById('backBtn');
 var diagIntroImg=document.getElementById('diagIntroImg'), diagCard=document.getElementById('diagCard'),
@@ -468,20 +468,25 @@ backBtn.addEventListener('click', function(){
   state.empathy = prev.empathy;
   state.closing = prev.closing;
   state.age = prev.age;
+  state.q3main = prev.q3main || "";
   showQ();
 });
 function answer(cur, o){
-  qHistory.push({ i: state.i, score: Object.assign({}, state.score), empathy: state.empathy, closing: state.closing, age: state.age });
+  qHistory.push({ i: state.i, score: Object.assign({}, state.score), empathy: state.empathy, closing: state.closing, age: state.age, q3main: state.q3main });
   track('diagnosis_answer', {question: state.i+1});
   if(o.s){ for(var k in o.s){ state.score[k]+=o.s[k]; } }
+  if(o.main) state.q3main = o.main;
   if(o.e) state.empathy = o.e;
   if(o.c) state.closing = o.c;
   if(o.age) state.age = o.age;
   state.i++;
   if(state.i < QUESTIONS.length){ showQ(); return; }
   progBar.style.width = "100%";
-  var best="A", max=-1, order=["A","B","C","D"];
-  order.forEach(function(k){ if(state.score[k]>max){ max=state.score[k]; best=k; } });
+  /* 判定：最多得点のタイプ。同点の場合は主軸Q3の回答タイプを優先（設計どおり。2026-12-16修正） */
+  var max=-1, order=["A","B","C","D"];
+  order.forEach(function(k){ if(state.score[k]>max){ max=state.score[k]; } });
+  var tied = order.filter(function(k){ return state.score[k]===max; });
+  var best = (state.q3main && tied.indexOf(state.q3main)>=0) ? state.q3main : tied[0];
   var T = TYPES[best];
   document.getElementById('rAge').textContent = state.age ? state.age + "のあなたの診断結果" : "あなたの診断結果";
   document.getElementById('rType').textContent = T.name;
