@@ -114,6 +114,8 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .result-try{font-size:15px}
 .result-try b{color:var(--pink-deep)}
 .result-close{margin-top:18px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:16px}
+.kw-guide{text-align:center;font-size:15px;background:#fdeef0;border-radius:14px;padding:14px 12px;margin-top:18px;line-height:1.7}
+.kw-guide b{color:var(--pink-deep);font-size:18px}
 .restore-box{border:1.5px solid #eec3cb;border-radius:18px;background:#fff7f8;padding:18px;margin:18px 24px 0;text-align:center;font-size:14px}
 .restore-box b{color:var(--pink-deep)}
 #stickyCta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);box-shadow:0 -4px 18px rgba(192,106,125,.18)}
@@ -254,6 +256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="result-try" id="rTry"></p>
         <p class="result-close" id="rClose"></p>
       </div>
+      <p class="kw-guide">LINEで <b id="rKeyword">『眉』</b> と送ると、<br>あなたのタイプの見直しシートが届きます</p>
       <a class="btn line-cta" href="#">LINEで私の見直しシートを受け取る<small>登録後、すぐにお届けします</small></a>
       <p style="font-size:14px;text-align:center;margin-top:20px">詳しい診断結果と、あなたのタイプ専用の<br><b>「メイク見直しシート」</b>をLINEでお渡しします。</p>
       <ul class="sheet-list">
@@ -267,7 +270,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p><b>見直しポイント1：眉尻から描く</b><br>なぜ：眉は、終わりの位置と形が先に決まると全体のバランスが取りやすくなります。眉頭や真ん中から描き始めると、描くたびに長さや形がぶれてしまう状態です。<br>どう変える：最初に眉尻から描いて、眉の終わりの位置を先に決める順番に変えます。</p>
       </div>
       <a class="btn line-cta" href="#">LINEで私の見直しシートを受け取る<small>登録後、すぐにお届けします</small></a>
-      <p class="note">すでに追加済みの方は、LINEで「診断」と送ってください。タイプ選択が届きます。</p>
+      <p class="note">キーワードで届かない場合は、LINEで「診断」と送ってください。タイプを選ぶ画面が届きます。</p>
       <p class="note">登録は無料です。無料レッスンへのお申込みは任意です。ご不要になった場合は、いつでもブロックできます。</p>
     </div>
   </div>
@@ -451,6 +454,7 @@ var TYPES = {
       why:"足し算のメイクを続けると、どこが問題か分からなくなります。必要なのは新しいコスメではなく、やめる順番を決めることかもしれません。",
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
+var KEYWORDS = { A:"眉", B:"ベース", C:"色", D:"手順" };
 var state = { i:0, score:{A:0,B:0,C:0,D:0}, empathy:"", closing:"", age:"", q3main:"" };
 var qHistory = [];
 var backBtn = document.getElementById('backBtn');
@@ -516,6 +520,7 @@ function answer(cur, o){
   var T = TYPES[best];
   document.getElementById('rAge').textContent = state.age ? state.age + "のあなたの診断結果" : "あなたの診断結果";
   document.getElementById('rType').textContent = T.name;
+  document.getElementById('rKeyword').textContent = "『" + KEYWORDS[best] + "』";
   document.getElementById('rEmpathy').textContent = state.empathy;
   document.getElementById('rWhy').textContent = T.why;
   document.getElementById('rTry').innerHTML = T.try_;
@@ -545,6 +550,7 @@ document.querySelectorAll('.lesson-cta').forEach(function(a){
     document.getElementById('restoreShow').addEventListener('click', function(){
       document.getElementById('rAge').textContent = saved.age ? saved.age + "のあなたの診断結果" : "あなたの診断結果";
       document.getElementById('rType').textContent = T.name;
+      document.getElementById('rKeyword').textContent = "『" + (KEYWORDS[saved.type] || "眉") + "』";
       document.getElementById('rEmpathy').textContent = saved.empathy || "";
       document.getElementById('rWhy').textContent = T.why;
       document.getElementById('rTry').innerHTML = T.try_;
