@@ -114,6 +114,12 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .result-try{font-size:15px}
 .result-try b{color:var(--pink-deep)}
 .result-close{margin-top:18px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:16px}
+.restore-box{border:1.5px solid #eec3cb;border-radius:18px;background:#fff7f8;padding:18px;margin:18px 24px 0;text-align:center;font-size:14px}
+.restore-box b{color:var(--pink-deep)}
+#stickyCta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);box-shadow:0 -4px 18px rgba(192,106,125,.18)}
+#stickyCta .sticky-btn{display:block;text-align:center;background:var(--pink-grad);color:#fff;font-weight:700;font-size:16px;padding:13px 16px;border-radius:999px;text-decoration:none;max-width:430px;margin:0 auto}
+#stickyCta .sticky-btn small{display:block;font-size:11px;font-weight:500;opacity:.92}
+#stickySpacer{height:76px}
 /* trust */
 .trust{background:rgba(255,255,255,.45)}
 .trust figure{margin-bottom:20px;background:#fff;padding:10px;border-radius:22px;box-shadow:0 10px 24px rgba(192,106,125,.12)}
@@ -197,14 +203,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ===== 1. ファーストビュー ===== -->
 <header class="fv-img">
-  <a href="#worries"><img src="design-fv.jpg" alt="昔はしっくりきたメイクが、今はなんだか違う。今の私に似合うメイクを、自分の手でできるようになるために。まずは無料の診断から始めてみませんか。メイク迷子診断を受ける（無料・8問・約2分）"></a>
+  <a href="#diagnosis" class="js-diag-start"><img src="design-fv.jpg" alt="昔はしっくりきたメイクが、今はなんだか違う。今の私に似合うメイクを、自分の手でできるようになるために。まずは無料の診断から始めてみませんか。メイク迷子診断を受ける（無料・8問・約2分）"></a>
   <img src="design-points.jpg" alt="診断：似合うメイクが分かる／プレゼント：見直しシートつき／無料メイクレッスン：Zoom・60分">
 </header>
 <p class="fv-trust">この診断は、<b>美容部員歴8年・アパレル歴12年の講師 はる</b> が考案しました</p>
 
 <!-- ===== 2. 悩み共感 ===== -->
 <section class="img-sec" id="worries">
-  <a href="#diagnosis"><img src="design-worries.jpg" alt="こんなこと、ありませんか？ 01 20代の頃から、メイクのやり方がほとんど変わっていない 02 くすみやたるみを隠そうとすると、余計に厚塗りに見える 03 写真に写った自分を見て「老けたな」と思うことが増えた。それは、あなたのセンスの問題ではありません。当てはまるかも、と思ったらメイク迷子診断へ（無料・8問）"></a>
+  <a href="#diagnosis" class="js-diag-start"><img src="design-worries.jpg" alt="こんなこと、ありませんか？ 01 20代の頃から、メイクのやり方がほとんど変わっていない 02 くすみやたるみを隠そうとすると、余計に厚塗りに見える 03 写真に写った自分を見て「老けたな」と思うことが増えた。それは、あなたのセンスの問題ではありません。当てはまるかも、と思ったらメイク迷子診断へ（無料・8問）"></a>
 </section>
 
 <!-- ===== 2.5 生活場面の悩み（テキスト） ===== -->
@@ -221,6 +227,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="diagnosis" style="padding:0">
   <div class="diag-trust">
     <p><b>この診断について</b><br>美容部員歴8年・アパレル歴12年の講師 はる が、これまでのレッスンで多く見てきた「しっくりこない理由」をもとに考案しました。カウンターで一人ひとりの顔立ちに合わせて提案してきた視点と、服装とメイクを合わせる印象づくりの視点から、あなたが優先して見直したいポイントを見つけます。</p>
+  </div>
+  <div id="restoreBox" class="restore-box hidden">
+    <p>前回の診断結果があります：<b id="restoreType"></b></p>
+    <button type="button" class="btn" id="restoreShow" style="margin-top:12px">前回の結果を見る</button>
+    <a class="btn line-cta" href="#" style="margin-top:12px">LINEで見直しシートを受け取る</a>
   </div>
   <img id="diagIntroImg" src="design-diagnosis.jpg" alt="メイク迷子診断。8つの質問に答えるだけ。今のメイクが「しっくりこない理由」と、最初に見直すべき場所が分かります。8問、直感で選んでください。正解・不正解はありません。診断をはじめる" style="cursor:pointer">
   <div style="padding:10px 24px 58px">
@@ -243,6 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="result-try" id="rTry"></p>
         <p class="result-close" id="rClose"></p>
       </div>
+      <a class="btn line-cta" href="#">LINEで私の見直しシートを受け取る<small>登録後、すぐにお届けします</small></a>
       <p style="font-size:14px;text-align:center;margin-top:20px">詳しい診断結果と、あなたのタイプ専用の<br><b>「メイク見直しシート」</b>をLINEでお渡しします。</p>
       <ul class="sheet-list">
         <li>あなたのタイプの<b>見直しポイント3つ</b>（理由と「どう変えるか」つき）</li>
@@ -334,7 +346,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
   </div>
   <p style="text-align:center;font-size:13px;color:var(--sub);margin-top:14px">無料レッスンだけのご参加も歓迎です。無理に受講をおすすめすることはありません。</p>
-  <a class="btn" href="#diagnosis">まずメイク迷子診断を受ける<small>無料・8問・約2分</small></a>
+  <a class="btn js-diag-start" href="#diagnosis">まずメイク迷子診断を受ける<small>無料・8問・約2分</small></a>
 </section>
 
 <!-- ===== 7. FAQ ===== -->
@@ -343,21 +355,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2>よくあるご質問</h2>
   <details><summary>ずっと自己流で、メイクの基本も分かりません。大丈夫ですか？</summary><p>はい、大丈夫です。普段どんなふうにメイクをしているか伺いながら、今いちばん困っているところから一緒に練習します。「眉をどこまで描いたらいいかわからない」「前から使っているチークが、今も似合っているか見てほしい」といったご相談も歓迎です。</p></details>
   <details><summary>婚活中ではなく、片想い中・復縁希望でも受けられますか？</summary><p>もちろんです。「次に会う日までに綺麗になりたい」「彼の前でも自然に笑えるようになりたい」など、今のお気持ちを聞かせてください。</p></details>
-  <details><summary>手持ちのコスメでいいですか？</summary><p>はい。まずは今お持ちのもので大丈夫です。買い足しが必要な場合も、無理のない範囲でご提案します。</p></details>
+  <details><summary>手持ちのコスメでいいですか？新しいコスメを買う必要はありますか？</summary><p>はい、まずは今お持ちのもので大丈夫です。新しいコスメを買う必要はありません。買い足しがおすすめな場合も、無理のない範囲でご提案します。</p></details>
   <details><summary>Zoomはどうやって受けますか？</summary><p>スマホ・タブレット・パソコンのいずれかで受けられます。申込み後にURLをお送りします。鏡と、いつものメイク道具をご用意ください。</p></details>
-  <details><summary>本当に無料ですか？</summary><p>無料です。レッスンの最後に、ご希望の方にだけ継続講座のご案内をします。</p></details>
+  <details><summary>本当に無料ですか？有料講座に申し込まなくても大丈夫ですか？</summary><p>はい、無料です。無料レッスンは、申し込むかどうかに関係なく受けていただけます。レッスンの最後に、ご希望の方にだけ継続講座のご案内をします。</p></details>
   <details><summary>講座では、どんなサポートがありますか？</summary><p>5ヶ月の受講期間中は、LINEで何度でもご質問いただけます。「昨日教わった眉を描いてみたけど、眉尻がうまくいかない」など、実際にやってみて困ったタイミングでご相談ください。Zoomレッスンは、お送りする動画で何度でも復習できます。</p></details>
   <details><summary>恋愛や婚活が目的でなくても、参加できますか？</summary><p>はい、もちろんです。「今の自分に似合うメイクを知りたい」「朝のメイクをアップデートしたい」といった理由だけでも歓迎です。目的を問わず、お一人ずつ今のお悩みに合わせて進めます。</p></details>
   <details><summary>当日は、すっぴんで参加するのですか？</summary><p>いつものメイクをした状態でも、すっぴんでも、どちらでも大丈夫です。今のメイクの状態を見せていただくと、見直しポイントが具体的になります。ご不安な点は、LINEでご相談ください。</p></details>
   <details><summary>顔写真やレッスンの様子が公開されることはありますか？</summary><p>ありません。レッスン中の写真や動画を、本人の許可なく公開することはありません。</p></details>
-  <details><summary>新しいコスメを買う必要がありますか？</summary><p>必要ありません。まずは手持ちのコスメでご参加ください。買い足しがおすすめな場合も、無理のない範囲でご提案します。</p></details>
-  <details><summary>有料講座に申し込まなくても大丈夫ですか？</summary><p>はい、大丈夫です。無料レッスンは、申し込むかどうかに関係なく受けていただけます。継続講座のご案内は、ご希望の方にだけお伝えします。</p></details>
   <details><summary>日程の変更やキャンセルはできますか？</summary><p>できます。決まった日程の変更やキャンセルは、LINEでご連絡・ご相談ください。</p></details>
 </section>
 
 <!-- ===== 8. 最終CTA ===== -->
 <section class="img-sec">
-  <a href="#diagnosis"><img src="design-final.jpg" alt="「今の私に似合うメイク」は、診断から始まります。無料・8問・約2分。メイク迷子診断を受ける。自愛美容×惹き寄せメイク講座 運営：はる（京都）"></a>
+  <a href="#diagnosis" class="js-diag-start"><img src="design-final.jpg" alt="「今の私に似合うメイク」は、診断から始まります。無料・8問・約2分。メイク迷子診断を受ける。自愛美容×惹き寄せメイク講座 運営：はる（京都）"></a>
 </section>
 
 <!-- ===== 9. 運営者情報・プライバシー ===== -->
@@ -372,7 +382,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <p style="margin-top:18px">自愛美容×惹き寄せメイク講座</p>
 </footer>
+  <div id="stickySpacer"></div>
 </div>
+<div id="stickyCta"><a href="#diagnosis" class="js-diag-start sticky-btn">無料で診断する<small>8問・約2分／タイプ別の見直しシートつき</small></a></div>
 
 <script>
 var QUESTIONS = [
@@ -446,10 +458,20 @@ var diagIntroImg=document.getElementById('diagIntroImg'), diagCard=document.getE
     diagMain=document.getElementById('diagMain'), diagResult=document.getElementById('diagResult'),
     qNum=document.getElementById('qNum'), qText=document.getElementById('qText'),
     optBox=document.getElementById('optBox'), progBar=document.getElementById('progBar');
-diagIntroImg.addEventListener('click', function(){
+function startDiagnosis(){
+  if(!diagCard.classList.contains('hidden')){
+    document.getElementById('diagnosis').scrollIntoView({behavior:'smooth'});
+    return;
+  }
   track('diagnosis_start');
-  diagIntroImg.classList.add('hidden'); diagCard.classList.remove('hidden'); diagMain.classList.remove('hidden'); showQ();
+  diagIntroImg.classList.add('hidden');
+  var rb=document.getElementById('restoreBox'); if(rb) rb.classList.add('hidden');
+  diagCard.classList.remove('hidden'); diagMain.classList.remove('hidden'); showQ();
   document.getElementById('diagnosis').scrollIntoView({behavior:'smooth'});
+}
+diagIntroImg.addEventListener('click', startDiagnosis);
+document.querySelectorAll('.js-diag-start').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); startDiagnosis(); });
 });
 function showQ(){
   var cur = QUESTIONS[state.i];
@@ -501,6 +523,7 @@ function answer(cur, o){
   diagMain.classList.add('hidden'); diagResult.classList.remove('hidden');
   track('diagnosis_complete', {type: best});
   track('result_view', {type: best});
+  try{ localStorage.setItem('haruDiagResult', JSON.stringify({type:best, age:state.age, empathy:state.empathy, closing:state.closing})); }catch(e){}
   diagResult.scrollIntoView({behavior:"smooth", block:"center"});
 }
 document.querySelectorAll('.line-cta').forEach(function(a){
@@ -511,6 +534,35 @@ document.querySelectorAll('.lesson-cta').forEach(function(a){
   a.setAttribute('href', LINE_URL);
   a.addEventListener('click', function(){ track('lesson_click'); });
 });
+/* 前回の診断結果の復元（LINEから戻ってきても結果が消えないように） */
+(function(){
+  var saved=null;
+  try{ saved=JSON.parse(localStorage.getItem('haruDiagResult')||'null'); }catch(e){}
+  if(saved && TYPES[saved.type]){
+    var T=TYPES[saved.type];
+    document.getElementById('restoreType').textContent = T.name;
+    document.getElementById('restoreBox').classList.remove('hidden');
+    document.getElementById('restoreShow').addEventListener('click', function(){
+      document.getElementById('rAge').textContent = saved.age ? saved.age + "のあなたの診断結果" : "あなたの診断結果";
+      document.getElementById('rType').textContent = T.name;
+      document.getElementById('rEmpathy').textContent = saved.empathy || "";
+      document.getElementById('rWhy').textContent = T.why;
+      document.getElementById('rTry').innerHTML = T.try_;
+      document.getElementById('rClose').textContent = (saved.closing || "") + " ただし、似合う色と入れる位置は顔ごとに違います。あなたの顔で実際にやるとどうなるかは、無料マンツーマンメイクレッスンでお見せします。";
+      diagIntroImg.classList.add('hidden');
+      document.getElementById('restoreBox').classList.add('hidden');
+      diagCard.classList.remove('hidden'); diagResult.classList.remove('hidden');
+      diagResult.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  }
+  /* 下部固定CTAは診断セクションが見えている間は隠す */
+  var sticky=document.getElementById('stickyCta');
+  if(sticky && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ sticky.style.display = en.isIntersecting ? 'none' : ''; });
+    },{rootMargin:'-8% 0px -8% 0px'}).observe(document.getElementById('diagnosis'));
+  }
+})();
 track('lp_view');
 </script>
 </body>
