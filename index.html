@@ -107,6 +107,7 @@ h2{font-size:26px;text-align:center;margin-bottom:20px}
 .diag-start .big{font-size:44px;font-family:"Shippori Mincho",serif;color:var(--pink-deep)}
 .hidden{display:none!important}
 /* result */
+.result-img{width:100%;border-radius:18px;display:block;margin:8px 0 14px;box-shadow:0 10px 24px rgba(180,120,130,.18)}
 .result-card{border:1.5px solid #eec3cb;border-radius:20px;padding:26px 20px;background:linear-gradient(180deg,#fff7f8,#fff)}
 .result-type{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;text-align:center;color:var(--pink-deep);margin:8px 0 16px}
 .result-empathy{font-size:15px;margin-bottom:16px}
@@ -249,11 +250,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="diagResult" class="hidden">
       <p class="label" style="margin-bottom:4px">YOUR TYPE</p>
       <p id="rAge" style="text-align:center;color:var(--sub);font-size:13px"></p>
-      <p class="result-type" id="rType"></p>
+      <img class="result-img" id="rImg" src="" alt="診断結果">
       <div class="result-card">
         <p class="result-empathy" id="rEmpathy"></p>
-        <div class="result-why" id="rWhy"></div>
-        <p class="result-try" id="rTry"></p>
         <p class="result-close" id="rClose"></p>
       </div>
       <p class="kw-guide">LINEで <b id="rKeyword">『眉』</b> と送ると、<br>あなたのタイプの見直しシートが届きます</p>
@@ -441,16 +440,16 @@ var QUESTIONS = [
       {t:"見た目より、まず自分に自信を持ちたい", c:"自信は、鏡の前で「今日の私、いい感じ」と思える朝から生まれます。"} ]}
 ];
 var TYPES = {
-  A:{ name:"眉から見直すタイプ",
+  A:{ img:"result-a.jpg", name:"眉から見直すタイプ",
       why:"眉は、顔の印象を大きく左右するパーツです。若い頃の描き方のままだと、今の顔立ちに合わず、メイクが古く見えてしまうことがあります。",
       try_:"<b>明日試せること：</b>眉尻から描いてみてください。終わりの位置が決まると、全体の形が決めやすくなります。" },
-  B:{ name:"ベースから見直すタイプ",
+  B:{ img:"result-b.jpg", name:"ベースから見直すタイプ",
       why:"隠そうとして厚くなるほど、くすみやたるみは目立ちやすくなります。見直すポイントは、ファンデーションそのものより、塗る場所と量のことが多いです。",
       try_:"<b>明日試せること：</b>ファンデは顔の中心だけに置き、外側はスポンジの余りで伸ばしてみてください。" },
-  C:{ name:"色と位置から見直すタイプ",
+  C:{ img:"result-c.jpg", name:"色と位置から見直すタイプ",
       why:"似合う色そのものより、色を入れる位置が今の顔に合っていないことが多いです。若い頃の位置のままだと、チークもアイシャドウも下がって見えがちです。",
       try_:"<b>明日試せること：</b>チークを今より指1本分、上に入れてみてください。" },
-  D:{ name:"手順を絞る（引き算）タイプ",
+  D:{ img:"result-d.jpg", name:"手順を絞る（引き算）タイプ",
       why:"足し算のメイクを続けると、どこが問題か分からなくなります。必要なのは新しいコスメではなく、やめる順番を決めることかもしれません。",
       try_:"<b>明日試せること：</b>工程を1つだけ抜いて、周りの反応が変わるか見てみてください。" }
 };
@@ -519,11 +518,9 @@ function answer(cur, o){
   var best = (state.q3main && tied.indexOf(state.q3main)>=0) ? state.q3main : tied[0];
   var T = TYPES[best];
   document.getElementById('rAge').textContent = state.age ? state.age + "のあなたの診断結果" : "あなたの診断結果";
-  document.getElementById('rType').textContent = T.name;
+  document.getElementById('rImg').src = T.img;
   document.getElementById('rKeyword').textContent = "『" + KEYWORDS[best] + "』";
   document.getElementById('rEmpathy').textContent = state.empathy;
-  document.getElementById('rWhy').textContent = T.why;
-  document.getElementById('rTry').innerHTML = T.try_;
   document.getElementById('rClose').textContent = state.closing + " ただし、似合う色と入れる位置は顔ごとに違います。あなたの顔で実際にやるとどうなるかは、無料マンツーマンメイクレッスンでお見せします。";
   diagMain.classList.add('hidden'); diagResult.classList.remove('hidden');
   track('diagnosis_complete', {type: best});
@@ -549,12 +546,10 @@ document.querySelectorAll('.lesson-cta').forEach(function(a){
     document.getElementById('restoreBox').classList.remove('hidden');
     document.getElementById('restoreShow').addEventListener('click', function(){
       document.getElementById('rAge').textContent = saved.age ? saved.age + "のあなたの診断結果" : "あなたの診断結果";
-      document.getElementById('rType').textContent = T.name;
+      document.getElementById('rImg').src = T.img;
       document.getElementById('rKeyword').textContent = "『" + (KEYWORDS[saved.type] || "眉") + "』";
       document.getElementById('rEmpathy').textContent = saved.empathy || "";
-      document.getElementById('rWhy').textContent = T.why;
-      document.getElementById('rTry').innerHTML = T.try_;
-      document.getElementById('rClose').textContent = (saved.closing || "") + " ただし、似合う色と入れる位置は顔ごとに違います。あなたの顔で実際にやるとどうなるかは、無料マンツーマンメイクレッスンでお見せします。";
+              document.getElementById('rClose').textContent = (saved.closing || "") + " ただし、似合う色と入れる位置は顔ごとに違います。あなたの顔で実際にやるとどうなるかは、無料マンツーマンメイクレッスンでお見せします。";
       diagIntroImg.classList.add('hidden');
       document.getElementById('restoreBox').classList.add('hidden');
       diagCard.classList.remove('hidden'); diagResult.classList.remove('hidden');
